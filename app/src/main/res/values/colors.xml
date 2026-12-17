@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_background">#FF081220</color>
+
+    <!-- FirstWave Music app icon: deep ocean midnight behind electric cyan wave bars. -->
+    <color name="ic_launcher_background">#FF0A1628</color>
+    <color name="splash_logo_foreground">#FF00E5FF</color>
+    <color name="ic_launcher_background_desktop">#FF0C2233</color>
+    <color name="ic_launcher_background_white">#FFFFFFFF</color>
+    <color name="ic_launcher_background_black">#FF000000</color>
+    <color name="splash_logo_foreground_desktop">#FF38F2D1</color>
+    <color name="splash_logo_foreground_white">#FF0A1628</color>
+    <color name="splash_logo_foreground_black">#FF00E5FF</color>
+</resources>

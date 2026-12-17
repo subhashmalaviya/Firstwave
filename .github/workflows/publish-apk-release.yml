@@ -1,0 +1,47 @@
+name: Publish Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Prepare release assets
+        run: |
+          set -euo pipefail
+          mkdir -p release_assets
+          if ls apk/*.apk >/dev/null 2>&1; then
+            cp apk/*.apk release_assets/
+          else
+            echo "::error::No APK found in apk/ for tag ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          (cd release_assets && sha256sum *.apk > SHA256SUMS.txt)
+          ls -lh release_assets/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: FirstWave Music ${{ github.ref_name }}
+          body: |
+            Signed release APK for **FirstWave Music** (${{ github.ref_name }}, Android 7.0+ / API 24+).
+          files: |
+            release_assets/*.apk
+            release_assets/SHA256SUMS.txt
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
