@@ -115,16 +115,16 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="lastwave" android:host="auth-callback" />
+                <data android:scheme="firstwave" android:host="auth-callback" />
             </intent-filter>
 
-            <!-- LastWave Jam deep links (lastwave://jam?code=... and lastwave://sync?code=...) -->
+            <!-- FirstWave Jam deep links (firstwave://jam?code=... and firstwave://sync?code=...) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="lastwave" android:host="jam" />
-                <data android:scheme="lastwave" android:host="sync" />
+                <data android:scheme="firstwave" android:host="jam" />
+                <data android:scheme="firstwave" android:host="sync" />
             </intent-filter>
 
             <!-- LastWave Jam web invite deep links (https://jam.clashgram.org/?code=...) -->
@@ -413,8 +413,8 @@
             android:name=".data.download.DownloadCancelReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.lastwave.app.ACTION_CANCEL_DOWNLOAD" />
-                <action android:name="com.lastwave.app.ACTION_RECONNECT_DOWNLOAD" />
+                <action android:name="com.firstwave.music.ACTION_CANCEL_DOWNLOAD" />
+                <action android:name="com.firstwave.music.ACTION_RECONNECT_DOWNLOAD" />
             </intent-filter>
         </receiver>
 

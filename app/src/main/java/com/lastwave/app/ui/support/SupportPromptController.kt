@@ -115,7 +115,8 @@ internal class SupportPromptController @Inject constructor(
         launchSafely { mutex.withLock { preferences.recordAction(action, System.currentTimeMillis()) } }
     }
 
-    private fun canDisplay() = foreground.value && !optedOut && !storageFailed && power.isInteractive && !keyguard.isKeyguardLocked
+    // Upstream donation prompt is disabled in this fork.
+    private fun canDisplay() = false
 
     private fun launchSafely(block: suspend () -> Unit) {
         applicationScope.launch(Dispatchers.Main.immediate) {

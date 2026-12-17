@@ -89,8 +89,8 @@ object DiscordPresence {
      */
     const val PROJECT_URL = "https://github.com/Clash-Projects/LastWave-Native"
     const val RELEASES_URL = "$PROJECT_URL/releases"
-    const val DEFAULT_BUTTON_1 = "Listen On LastWave"
-    const val DEFAULT_BUTTON_2 = "Get LastWave"
+    const val DEFAULT_BUTTON_1 = "Listen On FirstWave"
+    const val DEFAULT_BUTTON_2 = "Get FirstWave"
 
     /** Discord truncates nothing for us: over-long fields are dropped. */
     const val MAX_FIELD = 120
@@ -149,7 +149,7 @@ object DiscordPresence {
      */
     fun activityName(title: String): String {
         val trimmed = title.trim()
-        return if (trimmed.isEmpty()) "LastWave" else "LastWave \u00B7 " + clip(trimmed)
+        return if (trimmed.isEmpty()) "FirstWave Music" else "FirstWave Music \u00B7 " + clip(trimmed)
     }
 
     /**
@@ -162,7 +162,7 @@ object DiscordPresence {
      * visible on both platforms, so the audio format never depends on hovering.
      */
     fun stateLine(artist: String, album: String?, quality: String): String {
-        val head = artist.trim().ifEmpty { album?.trim()?.takeIf { it.isNotEmpty() } ?: "LastWave" }
+        val head = artist.trim().ifEmpty { album?.trim()?.takeIf { it.isNotEmpty() } ?: "FirstWave Music" }
         return clip(if (quality.isEmpty()) head else "$head \u00B7 $quality", MAX_STATE)
     }
 
@@ -318,10 +318,10 @@ object DiscordPresence {
         // audio-format line in the brand badge's tooltip.
         val smallText = clip(
             when {
-                !playing && quality.isEmpty() -> "LastWave \u00B7 Paused"
-                !playing -> "LastWave \u00B7 Paused \u00B7 $quality"
-                quality.isEmpty() -> "LastWave"
-                else -> "LastWave \u00B7 $quality"
+                !playing && quality.isEmpty() -> "FirstWave Music \u00B7 Paused"
+                !playing -> "FirstWave Music \u00B7 Paused \u00B7 $quality"
+                quality.isEmpty() -> "FirstWave Music"
+                else -> "FirstWave Music \u00B7 $quality"
             },
         )
 

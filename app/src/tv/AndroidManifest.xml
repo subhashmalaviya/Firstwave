@@ -64,14 +64,14 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="lastwave" android:host="auth-callback" />
+                <data android:scheme="firstwave" android:host="auth-callback" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="lastwave" android:host="jam" />
-                <data android:scheme="lastwave" android:host="sync" />
+                <data android:scheme="firstwave" android:host="jam" />
+                <data android:scheme="firstwave" android:host="sync" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

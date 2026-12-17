@@ -158,15 +158,15 @@ class TrackDownloadManager internal constructor(
         },
     )
     companion object {
-        const val CHANNEL_ID = "lastwave_downloads"
-        const val ACTION_CANCEL_DOWNLOAD = "com.lastwave.app.ACTION_CANCEL_DOWNLOAD"
-        const val ACTION_RECONNECT_DOWNLOAD = "com.lastwave.app.ACTION_RECONNECT_DOWNLOAD"
-        const val ACTION_VIEW_DOWNLOADS = "com.lastwave.app.ACTION_VIEW_DOWNLOADS"
+        const val CHANNEL_ID = "firstwave_downloads"
+        const val ACTION_CANCEL_DOWNLOAD = "com.firstwave.music.ACTION_CANCEL_DOWNLOAD"
+        const val ACTION_RECONNECT_DOWNLOAD = "com.firstwave.music.ACTION_RECONNECT_DOWNLOAD"
+        const val ACTION_VIEW_DOWNLOADS = "com.firstwave.music.ACTION_VIEW_DOWNLOADS"
         const val EXTRA_DOWNLOAD_KEY = "download_key"
         const val EXTRA_DOWNLOAD_TITLE = "download_title"
         const val EXTRA_DOWNLOAD_ARTIST = "download_artist"
         const val EXTRA_NAVIGATE_TO = "navigate_to"
-        internal const val PUBLIC_DIR_NAME = "LastWave"
+        internal const val PUBLIC_DIR_NAME = "FirstWave"
         /** Legacy default kept for reading files downloaded before a custom folder was chosen. */
         internal const val LEGACY_PUBLIC_DIR_NAME = "LastWave"
         // 128 KB keeps per-connection buffers out of the large-object heap:

@@ -25,7 +25,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LastWave"
+rootProject.name = "FirstWaveMusic"
 include(":app")
 include(":core")
 include(":wear")

@@ -32,6 +32,13 @@ FetchContent_Declare(
 FetchContent_GetProperties(soxr_source)
 if(NOT soxr_source_POPULATED)
     FetchContent_Populate(soxr_source)
+    # Fix soxr's unquoted EXISTS check when the workspace path contains spaces.
+    file(READ "${soxr_source_SOURCE_DIR}/CMakeLists.txt" _soxr_cmake)
+    string(REPLACE "EXISTS \${PROJECT_SOURCE_DIR}/lsr-tests" "FALSE" _soxr_cmake "${_soxr_cmake}")
+    file(WRITE "${soxr_source_SOURCE_DIR}/CMakeLists.txt" "${_soxr_cmake}")
+    file(READ "${soxr_source_SOURCE_DIR}/src/CMakeLists.txt" _soxr_src_cmake)
+    string(REPLACE "NOT EXISTS \${CMAKE_CURRENT_SOURCE_DIR}/vr-coefs.h" "NOT EXISTS \"\${CMAKE_CURRENT_SOURCE_DIR}/vr-coefs.h\"" _soxr_src_cmake "${_soxr_src_cmake}")
+    file(WRITE "${soxr_source_SOURCE_DIR}/src/CMakeLists.txt" "${_soxr_src_cmake}")
     list(APPEND CMAKE_MODULE_PATH "${soxr_source_SOURCE_DIR}/cmake/Modules")
     set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
     set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)

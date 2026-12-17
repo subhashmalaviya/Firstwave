@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.decent.usbaudio"
     compileSdk = 37
+    ndkVersion = "29.0.13846066"
 
     defaultConfig {
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29

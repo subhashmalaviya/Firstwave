@@ -193,6 +193,7 @@ val androidTv = providers.gradleProperty("androidTv").orNull.toBoolean()
 android {
     namespace = "com.lastwave.app"
     compileSdk = 37
+    ndkVersion = "29.0.13846066"
 
     val localProps = Properties().apply {
         val localPropsFile = rootProject.file("local.properties")
@@ -246,16 +247,15 @@ android {
     val vivoOrigin = (project.findProperty("vivoOrigin") as? String)?.toBoolean() == true
 
     defaultConfig {
-        applicationId = if (vivoOrigin) "com.tencent.qqmusic" else "com.lastwave.app"
+        applicationId = if (vivoOrigin) "com.tencent.qqmusic" else "com.firstwave.music"
         buildConfigField("boolean", "VIVO_ORIGIN", vivoOrigin.toString())
         buildConfigField("boolean", "ANDROID_TV", androidTv.toString())
-        // Sentry project per app: the TV build reports to its own project. SENTRY_DSN overrides.
-        val sentryDsn = System.getenv("SENTRY_DSN")?.takeIf { it.isNotBlank() }
-            ?: if (androidTv) {
-                "https://03cf18e273155a1f625a06645baff5dd@o4512566880501760.ingest.de.sentry.io/4512572920037456"
-            } else {
-                "https://a963185e8e3e4de25d31bff6dc10b1c9@o4512566880501760.ingest.de.sentry.io/4512572919709776"
-            }
+        val updateRepo = (project.findProperty("updateRepo") as? String)
+            ?: System.getenv("UPDATE_REPO")
+            ?: ""
+        buildConfigField("String", "UPDATE_REPO", "\"$updateRepo\"")
+        // Sentry is disabled unless SENTRY_DSN is explicitly provided.
+        val sentryDsn = System.getenv("SENTRY_DSN")?.takeIf { it.isNotBlank() } ?: ""
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
         targetSdk = 35
@@ -634,8 +634,8 @@ tasks.matching {
 // source context and native symbols so crashes read as real code. Without it nothing uploads.
 sentry {
     val sentryToken = System.getenv("SENTRY_AUTH_TOKEN")?.takeIf { it.isNotBlank() }
-    org.set("clash-projects")
-    projectName.set(if (androidTv) "lastwave-tv" else "lastwave-android")
+    org.set(System.getenv("SENTRY_ORG") ?: "firstwave-music")
+    projectName.set(System.getenv("SENTRY_PROJECT") ?: if (androidTv) "firstwave-tv" else "firstwave-android")
     authToken.set(sentryToken)
     autoUploadProguardMapping.set(sentryToken != null)
     includeSourceContext.set(sentryToken != null)

@@ -288,18 +288,8 @@ fun MainShell(
 
     val launching = launchBrandVisible()
     val currentSettings = settings
-    val shouldShowJoinSupport = currentSettings != null &&
-        !currentSettings.hasDismissedJoinSupportPrompt &&
-        !joinSupportDismissedThisSession
-
-    if (shouldShowJoinSupport && !launching) {
-        JoinSupportDialog(
-            onDismiss = {
-                mainShellViewModel.setDismissedJoinSupportPrompt(true)
-                joinSupportDismissedThisSession = true
-            },
-        )
-    }
+    // Upstream Telegram/Discord community prompt is suppressed in this fork.
+    val shouldShowJoinSupport = false
 
     val shouldShowLoginPrompt = currentSettings != null &&
         !shouldShowJoinSupport &&
