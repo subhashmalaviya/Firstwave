@@ -10,10 +10,10 @@ permissions:
   contents: read
 
 env:
-  CMAKE_BUILD_PARALLEL_LEVEL: ${{ vars.USE_BLACKSMITH != 'false' && '16' || '4' }}
-  GRADLE_MAX_WORKERS: ${{ vars.USE_BLACKSMITH != 'false' && '16' || '4' }}
-  GRADLE_HEAP: ${{ vars.USE_BLACKSMITH != 'false' && '-Xmx10g' || '-Xmx6g' }}
-  KOTLIN_HEAP: ${{ vars.USE_BLACKSMITH != 'false' && '-Xmx4g' || '-Xmx3g' }}
+  CMAKE_BUILD_PARALLEL_LEVEL: ${{ vars.USE_BLACKSMITH == 'true' && '16' || '4' }}
+  GRADLE_MAX_WORKERS: ${{ vars.USE_BLACKSMITH == 'true' && '16' || '4' }}
+  GRADLE_HEAP: ${{ vars.USE_BLACKSMITH == 'true' && '-Xmx10g' || '-Xmx6g' }}
+  KOTLIN_HEAP: ${{ vars.USE_BLACKSMITH == 'true' && '-Xmx4g' || '-Xmx3g' }}
   NINJA_STATUS: "[%f/%t %es] "
   CCACHE_DIR: ${{ github.workspace }}/.ccache
   CCACHE_MAXSIZE: 500M
@@ -24,18 +24,21 @@ jobs:
   regression-tests:
     name: Patch Regression Tests
     if: ${{ !startsWith(github.ref_name, 'feature/wear-os') && !startsWith(github.head_ref, 'feature/wear-os') }}
-    runs-on: ${{ vars.USE_BLACKSMITH != 'false' && 'blacksmith-16vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+    runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-16vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     steps:
       - name: Checkout release preparation
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
+
+      - name: Install Android SDK components
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "cmake;3.22.1" "ndk;29.0.13846066"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -107,7 +110,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: LastWave-regression-test-results
+          name: FirstWave-regression-test-results
           path: |
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
@@ -115,7 +118,7 @@ jobs:
 
   build:
     name: Build ${{ matrix.variant }} APK
-    runs-on: ${{ vars.USE_BLACKSMITH != 'false' && 'blacksmith-16vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+    runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-16vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -124,25 +127,25 @@ jobs:
             task: :app:assembleRelease
             arguments: ''
             output: app/build/outputs/apk/release/app-release.apk
-            package: com.lastwave.app
+            package: com.firstwave.music
             min_sdk: '29'
           - variant: universal-uncompressed
             task: :app:assembleRawRelease
             arguments: ''
             output: app/build/outputs/apk/rawRelease/app-rawRelease.apk
-            package: com.lastwave.app
+            package: com.firstwave.music
             min_sdk: '29'
           - variant: android7
             task: :app:assembleRelease
             arguments: '-PminSdk=24'
             output: app/build/outputs/apk/release/app-release.apk
-            package: com.lastwave.app
+            package: com.firstwave.music
             min_sdk: '24'
           - variant: tv
             task: :app:assembleRelease
             arguments: '-PandroidTv=true'
             output: app/build/outputs/apk/release/app-release.apk
-            package: com.lastwave.app
+            package: com.firstwave.music
             min_sdk: '29'
           - variant: vivo-origin
             task: :app:assembleRelease
@@ -154,7 +157,7 @@ jobs:
             task: :wear:assembleRelease
             arguments: ''
             output: wear/build/outputs/apk/release/wear-release.apk
-            package: com.lastwave.app
+            package: com.firstwave.music
             min_sdk: '30'
           - variant: wear-vivo-origin
             task: :wear:assembleRelease
@@ -177,11 +180,14 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
+
+      - name: Install Android SDK components
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "cmake;3.22.1" "ndk;29.0.13846066"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -263,13 +269,13 @@ jobs:
           VERSION_CODE=$(grep 'versionCode = ' app/build.gradle.kts | head -n1 | sed -E 's/.*=[[:space:]]*([0-9]+).*/\1/')
           mkdir -p final_apk
           if [ "$VARIANT" = tv ]; then
-            APK="final_apk/LastWave-tv-v${VERSION}.apk"
+            APK="final_apk/FirstWave-tv-v${VERSION}.apk"
           elif [ "$VARIANT" = wear ]; then
-            APK="final_apk/LastWave-wear-v${VERSION}.apk"
+            APK="final_apk/FirstWave-wear-v${VERSION}.apk"
           elif [ "$VARIANT" = wear-vivo-origin ]; then
-            APK="final_apk/LastWave-wear-v${VERSION}-vivo-origin.apk"
+            APK="final_apk/FirstWave-wear-v${VERSION}-vivo-origin.apk"
           else
-            APK="final_apk/LastWave-v${VERSION}-${VARIANT}.apk"
+            APK="final_apk/FirstWave-v${VERSION}-${VARIANT}.apk"
           fi
           cp "$APK_OUTPUT" "$APK"
           SDKROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
@@ -280,7 +286,7 @@ jobs:
           test -x "$AAPT"
           "$APKSIGNER" verify --print-certs "$APK" > signer.txt
           CERT_SHA=$(sed -n 's/.*certificate SHA-256 digest: //p' signer.txt | head -n1 | tr 'A-F' 'a-f')
-          EXPECTED_CERT_SHA256="${EXPECTED_CERT_SHA256:-ed79fe6fd316b592eed4aab8831ea83f8cd0923e6e5b08d1e6a7ac7fd20951d0}"
+          EXPECTED_CERT_SHA256="${EXPECTED_CERT_SHA256:-b6656f73e79c2f406a9462b582bb3c4c8588892f341cc959e8bc241c6ff306c0}"
           EXPECTED_CERT_SHA256=$(printf '%s' "$EXPECTED_CERT_SHA256" | tr 'A-F' 'a-f')
           case "$CERT_SHA" in
             "${EXPECTED_CERT_SHA256}") echo "Release signer verified: $CERT_SHA" ;;
@@ -293,7 +299,7 @@ jobs:
       - name: Upload verified APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: LastWave-${{ matrix.variant }}-verified
+          name: FirstWave-${{ matrix.variant }}-verified
           path: final_apk/*.apk
           if-no-files-found: error
           compression-level: 0
@@ -302,12 +308,12 @@ jobs:
     name: Package all release assets
     needs: [regression-tests, build]
     if: ${{ !cancelled() && (needs.regression-tests.result == 'success' || needs.regression-tests.result == 'skipped') && needs.build.result == 'success' }}
-    runs-on: ${{ vars.USE_BLACKSMITH != 'false' && 'blacksmith-16vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+    runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-16vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     steps:
       - name: Download seven verified APKs
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          pattern: LastWave-*-verified
+          pattern: FirstWave-*-verified
           merge-multiple: true
           path: final_apk
 
@@ -323,7 +329,7 @@ jobs:
       - name: Upload complete release assets
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: LastWave-release-assets
+          name: FirstWave-release-assets
           path: final_apk/*
           if-no-files-found: error
           compression-level: 0
