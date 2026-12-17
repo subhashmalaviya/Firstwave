@@ -3,17 +3,16 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Desktop-style logo bars (white) with true logo proportions for in-app UI. -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M17.19,41.40 A6.91,6.91 0 0 1 31.01,41.40 L31.01,67.66 A6.91,6.91 0 0 1 17.19,67.66 Z" />
+        android:fillColor="#00E5FF"
+        android:pathData="M16.50,55.00 A6.00,6.00 0 0 1 28.50,55.00 L28.50,79.00 A6.00,6.00 0 0 1 16.50,79.00 Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M37.12,19.93 A6.96,6.96 0 0 1 51.05,19.93 L51.05,87.33 A6.96,6.96 0 0 1 37.12,87.33 Z" />
+        android:fillColor="#00E5FF"
+        android:pathData="M37.50,33.00 A6.00,6.00 0 0 1 49.50,33.00 L49.50,83.00 A6.00,6.00 0 0 1 37.50,83.00 Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M57.16,28.05 A6.96,6.96 0 0 1 71.09,28.05 L71.09,80.26 A6.96,6.96 0 0 1 57.16,80.26 Z" />
+        android:fillColor="#00E5FF"
+        android:pathData="M58.50,25.00 A6.00,6.00 0 0 1 70.50,25.00 L70.50,63.00 A6.00,6.00 0 0 1 58.50,63.00 Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M77.10,41.45 A6.96,6.96 0 0 1 91.02,41.45 L91.02,67.61 A6.96,6.96 0 0 1 77.10,67.61 Z" />
+        android:fillColor="#00E5FF"
+        android:pathData="M79.50,43.00 A6.00,6.00 0 0 1 91.50,43.00 L91.50,67.00 A6.00,6.00 0 0 1 79.50,67.00 Z" />
 </vector>

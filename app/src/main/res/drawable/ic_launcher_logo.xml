@@ -3,24 +3,16 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Same source geometry as ic_launcher_foreground.xml, scaled to the
-         true logo proportions (bars nearly touching the circle edge)
-         instead of the adaptive-icon safe zone. For in-app use only —
-         anywhere the OS itself renders the launcher icon (home screen,
-         app switcher, settings' app info page) already uses
-         ic_launcher_foreground via the adaptive-icon XMLs; this drawable
-         is for contexts like the About card where we're drawing the mark
-         ourselves and want it pixel-accurate to the source artwork. -->
     <path
-        android:fillColor="#012226"
-        android:pathData="M12.92,36.47 A5.99,5.99 0 0 1 24.89,36.47 L24.89,78.39 A5.99,5.99 0 0 1 12.92,78.39 Z" />
+        android:fillColor="#00E5FF"
+        android:pathData="M16.50,55.00 A6.00,6.00 0 0 1 28.50,55.00 L28.50,79.00 A6.00,6.00 0 0 1 16.50,79.00 Z" />
     <path
-        android:fillColor="#012226"
-        android:pathData="M36.86,16.58 A6.14,6.14 0 0 1 49.15,16.58 L49.15,92.58 A6.14,6.14 0 0 1 36.86,92.58 Z" />
+        android:fillColor="#00E5FF"
+        android:pathData="M37.50,33.00 A6.00,6.00 0 0 1 49.50,33.00 L49.50,83.00 A6.00,6.00 0 0 1 37.50,83.00 Z" />
     <path
-        android:fillColor="#012226"
-        android:pathData="M60.54,23.12 A6.25,6.25 0 0 1 73.04,23.12 L73.04,84.82 A6.25,6.25 0 0 1 60.54,84.82 Z" />
+        android:fillColor="#00E5FF"
+        android:pathData="M58.50,25.00 A6.00,6.00 0 0 1 70.50,25.00 L70.50,63.00 A6.00,6.00 0 0 1 58.50,63.00 Z" />
     <path
-        android:fillColor="#012226"
-        android:pathData="M81.21,33.72 A6.25,6.25 0 0 1 93.71,33.72 L93.71,74.17 A6.25,6.25 0 0 1 81.21,74.17 Z" />
+        android:fillColor="#00E5FF"
+        android:pathData="M79.50,43.00 A6.00,6.00 0 0 1 91.50,43.00 L91.50,67.00 A6.00,6.00 0 0 1 79.50,67.00 Z" />
 </vector>

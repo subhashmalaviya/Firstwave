@@ -1,34 +1,43 @@
 # FirstWave Music
 
-A customized Android YouTube Music client forked from [LastWave-Native](https://github.com/Clash-Projects/LastWave-Native), rebranded as **FirstWave Music** (`com.firstwave.music`).
+A native Android YouTube Music client built with Kotlin, Jetpack Compose, Material 3 Expressive, Liquid Glass UI, and a C++/Oboe audiophile audio pipeline.
 
-## Changes in This Fork
+## Features
 
-- **Package & Branding:** Rebranded app name, widgets, export folders (`FirstWave`), deep-link scheme (`firstwave://`), and `applicationId` (`com.firstwave.music`).
-- **Telemetry & Updater:** Upstream Sentry DSN defaults are cleared (`SENTRY_DSN` env var opts in), and the in-app updater defaults to disabled (`UPDATE_REPO` Gradle property / env var opts in) so builds are not overwritten by upstream releases.
-- **Community Promos:** Removed upstream Telegram/Discord/donation popups while keeping full GPL-3.0 upstream attribution in Settings → About.
+- **Streaming & Library:** YouTube Music browsing, search, playlist sync, offline downloads, and local device audio playback.
+- **Audio Engine:** 15-band parametric EQ, AutoEQ headphone presets, Automix transitions, loudness normalization, and Bit-Perfect USB DAC output.
+- **Lyrics & Visuals:** Real-time millisecond-synced lyrics, dynamic artwork theming, Liquid Glass chrome, and Spotify Canvas support.
+- **Integrations:** Android Auto, Wear OS companion (`:wear`), Google Cast, Last.fm / ListenBrainz / Libre.fm scrobbling, Discord Rich Presence, and home-screen widgets.
 
 ## Building
 
-Debug build (no signing key required):
+### Debug APK
+
+No signing key is required for debug builds:
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
 
-Run unit tests:
+### Release APK
+
+Release variants (`release` and `rawRelease`) require signing credentials provided via environment variables, `local.properties`, Gradle properties (`-PNAME=value`), or `.env` at the repository root:
+
+- `SIGNING_KEY` (base64-encoded keystore), **or**
+- `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, and `RELEASE_KEY_PASSWORD`
+
+Build a universal Android 7.0+ (API 24+) release APK:
+
+```bash
+./gradlew :app:assembleRelease -PminSdk=24
+```
+
+### Unit Tests
 
 ```bash
 ./gradlew :app:testDebugUnitTest
 ```
 
-Release builds require signing credentials via environment variables, `local.properties`, or `.env` (see `.env.example`):
-
-- `SIGNING_KEY` (base64 keystore), or
-- `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`
-
-## License & Attribution
+## License
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE).
-
-Derived from [Clash-Projects/LastWave-Native](https://github.com/Clash-Projects/LastWave-Native) by the LastWave Authors, which builds upon [Metrolist](https://github.com/MetrolistGroup/Metrolist), [SimpMusic](https://github.com/maxrave-dev/SimpMusic), [InnerTune](https://github.com/z-huang/InnerTune), [Decent USB Audio Driver](https://github.com/silva96/decent-usb-audio-driver), [AutoEQ](https://github.com/jaakkopasanen/AutoEq), [NewPipe](https://github.com/TeamNewPipe/NewPipeExtractor), [SponsorBlock](https://sponsor.ajay.app/), and [LRCLIB](https://lrclib.net/). See [docs/credits.md](docs/credits.md).

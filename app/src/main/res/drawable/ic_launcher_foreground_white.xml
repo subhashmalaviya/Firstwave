@@ -3,17 +3,16 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Desktop-style launcher icon foreground (black bars) scaled to fit within adaptive icon 66dp circular safe zone. -->
     <path
-        android:fillColor="#000000"
-        android:pathData="M32.28,46.56 A4.08,4.08 0 0 1 40.43,46.56 L40.43,62.06 A4.08,4.08 0 0 1 32.28,62.06 Z" />
+        android:fillColor="#0A1628"
+        android:pathData="M32.25,54.58 A3.48,3.48 0 0 1 39.21,54.58 L39.21,68.50 A3.48,3.48 0 0 1 32.25,68.50 Z" />
     <path
-        android:fillColor="#000000"
-        android:pathData="M44.04,33.90 A4.11,4.11 0 0 1 52.26,33.90 L52.26,73.66 A4.11,4.11 0 0 1 44.04,73.66 Z" />
+        android:fillColor="#0A1628"
+        android:pathData="M44.43,41.82 A3.48,3.48 0 0 1 51.39,41.82 L51.39,70.82 A3.48,3.48 0 0 1 44.43,70.82 Z" />
     <path
-        android:fillColor="#000000"
-        android:pathData="M55.87,38.69 A4.11,4.11 0 0 1 64.08,38.69 L64.08,69.49 A4.11,4.11 0 0 1 55.87,69.49 Z" />
+        android:fillColor="#0A1628"
+        android:pathData="M56.61,37.18 A3.48,3.48 0 0 1 63.57,37.18 L63.57,59.22 A3.48,3.48 0 0 1 56.61,59.22 Z" />
     <path
-        android:fillColor="#000000"
-        android:pathData="M67.63,46.60 A4.11,4.11 0 0 1 75.84,46.60 L75.84,62.03 A4.11,4.11 0 0 1 67.63,62.03 Z" />
+        android:fillColor="#0A1628"
+        android:pathData="M68.79,47.62 A3.48,3.48 0 0 1 75.75,47.62 L75.75,61.54 A3.48,3.48 0 0 1 68.79,61.54 Z" />
 </vector>
