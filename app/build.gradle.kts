@@ -190,6 +190,10 @@ abstract class PrepareNativeBridgeTask : DefaultTask() {
 
 val androidTv = providers.gradleProperty("androidTv").orNull.toBoolean()
 
+base {
+    archivesName.set("FirstWave")
+}
+
 android {
     namespace = "com.lastwave.app"
     compileSdk = 37
@@ -259,8 +263,8 @@ android {
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
         targetSdk = 35
-        versionCode = 42
-        versionName = "5.4.1"
+        versionCode = 43
+        versionName = "5.4.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->

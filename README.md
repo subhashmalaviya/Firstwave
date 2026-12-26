@@ -4,9 +4,9 @@ A native Android YouTube Music client built with Kotlin, Jetpack Compose, Materi
 
 ## Download
 
-- **[Download from GitHub Releases](https://github.com/subhashmalaviya/Firstwave/releases/latest)** (`FirstWave-v5.4.1.apk`, `com.firstwave.music`, Android 7.0+ / API 24+, signed release build, ~39.3 MB)
-  - Direct file: [FirstWave-v5.4.1.apk](https://github.com/subhashmalaviya/Firstwave/releases/download/v5.4.1/FirstWave-v5.4.1.apk)
-  - SHA-256: `edb04e8eaa644b693103745d7bc031eff87b20f72b7c31e1b374a168aae4f2d1`
+- **[Download from GitHub Releases](https://github.com/subhashmalaviya/Firstwave/releases/latest)** (`FirstWave-v5.4.2.apk`, `com.firstwave.music`, Android 7.0+ / API 24+, signed release build, ~39.3 MB)
+  - Direct file: [FirstWave-v5.4.2.apk](https://github.com/subhashmalaviya/Firstwave/releases/download/v5.4.2/FirstWave-v5.4.2.apk)
+  - SHA-256: `e47ae2cca1e40729196d449a0928144e1c290d006658b6ad0bc1376639227d0d`
 
 ## Features
 

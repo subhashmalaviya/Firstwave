@@ -126,31 +126,31 @@ jobs:
           - variant: universal
             task: :app:assembleRelease
             arguments: ''
-            output: app/build/outputs/apk/release/app-release.apk
+            output: app/build/outputs/apk/release/FirstWave-release.apk
             package: com.firstwave.music
             min_sdk: '29'
           - variant: universal-uncompressed
             task: :app:assembleRawRelease
             arguments: ''
-            output: app/build/outputs/apk/rawRelease/app-rawRelease.apk
+            output: app/build/outputs/apk/rawRelease/FirstWave-rawRelease.apk
             package: com.firstwave.music
             min_sdk: '29'
           - variant: android7
             task: :app:assembleRelease
             arguments: '-PminSdk=24'
-            output: app/build/outputs/apk/release/app-release.apk
+            output: app/build/outputs/apk/release/FirstWave-release.apk
             package: com.firstwave.music
             min_sdk: '24'
           - variant: tv
             task: :app:assembleRelease
             arguments: '-PandroidTv=true'
-            output: app/build/outputs/apk/release/app-release.apk
+            output: app/build/outputs/apk/release/FirstWave-release.apk
             package: com.firstwave.music
             min_sdk: '29'
           - variant: vivo-origin
             task: :app:assembleRelease
             arguments: '-PvivoOrigin=true'
-            output: app/build/outputs/apk/release/app-release.apk
+            output: app/build/outputs/apk/release/FirstWave-release.apk
             package: com.tencent.qqmusic
             min_sdk: '29'
           - variant: wear

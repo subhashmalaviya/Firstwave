@@ -60,8 +60,8 @@ jobs:
             adb shell settings put system screen_off_timeout 1800000
             adb shell input keyevent KEYCODE_WAKEUP
             adb shell wm dismiss-keyguard
-            adb install -r -g apks/debug/app-debug.apk
-            adb install -r -g apks/androidTest/debug/app-debug-androidTest.apk
+            adb install -r -g apks/debug/FirstWave-debug.apk
+            adb install -r -g apks/androidTest/debug/FirstWave-debug-androidTest.apk
             adb shell am instrument -w -r -e class com.lastwave.app.ui.player.NowPlayingGlassArtworkTest com.firstwave.music.test/androidx.test.runner.AndroidJUnitRunner | tee instrumentation.txt
             adb pull /sdcard/Android/data/com.firstwave.music/files/player-glass-tests screenshots
             grep -Eq '^OK \([1-9][0-9]* tests?\)' instrumentation.txt

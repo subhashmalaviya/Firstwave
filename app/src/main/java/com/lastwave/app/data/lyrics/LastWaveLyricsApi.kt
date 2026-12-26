@@ -128,7 +128,7 @@ class LastWaveLyricsApi @Inject constructor(private val okHttpClient: OkHttpClie
             isSynced = true,
             isWordSynced = wordSynced,
             plainLyrics = lines.joinToString("\n") { it.text },
-            source = if (wordSynced) "LastWave Originals (Word-Sync)" else "LastWave Originals (Line-Sync)",
+            source = if (wordSynced) "FirstWave Originals (Word-Sync)" else "FirstWave Originals (Line-Sync)",
         )
     }
 }

@@ -87,7 +87,7 @@ object DiscordPresence {
      * Repo the card's buttons open — this Android project, so "Get LastWave"
      * lands on the native build.
      */
-    const val PROJECT_URL = "https://github.com/Clash-Projects/LastWave-Native"
+    const val PROJECT_URL = "https://github.com/subhashmalaviya/Firstwave"
     const val RELEASES_URL = "$PROJECT_URL/releases"
     const val DEFAULT_BUTTON_1 = "Listen On FirstWave"
     const val DEFAULT_BUTTON_2 = "Get FirstWave"

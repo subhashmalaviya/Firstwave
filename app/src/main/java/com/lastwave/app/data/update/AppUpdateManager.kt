@@ -257,7 +257,7 @@ class AppUpdateManager @Inject constructor(
         val repo = BuildConfig.UPDATE_REPO.trim()
         val targetUrl = _updateInfo.value.releaseUrl.ifBlank {
             if (repo.isNotBlank()) "https://github.com/$repo/releases"
-            else "https://github.com/Clash-Projects/LastWave-Native"
+            else "https://github.com/subhashmalaviya/Firstwave"
         }
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
